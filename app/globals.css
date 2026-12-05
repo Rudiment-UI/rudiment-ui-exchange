@@ -1,0 +1,494 @@
+/* Rudiment goes in its own layer, above Tailwind's preflight and below utilities, so a
+   utility class can adjust a Rudi component when a token doesn't cover it. */
+@layer theme, base, rudiment, components, utilities;
+@import 'tailwindcss';
+@import 'rudiment-ui/styles' layer(rudiment);
+@import './theme.css';
+
+/* The app's semantic roles as Tailwind colors, e.g. bg-card, text-muted, border-line. */
+@theme inline {
+  --color-page: var(--fx-page);
+  --color-card: var(--fx-card);
+  --color-field: var(--fx-field);
+  --color-raised: var(--fx-raised);
+  --color-line: var(--fx-line);
+  --color-line-strong: var(--fx-line-strong);
+  --color-ink: var(--fx-text);
+  --color-ink-2: var(--fx-text-2);
+  --color-muted: var(--fx-muted);
+  --color-accent: var(--fx-accent);
+  --color-on-accent: var(--fx-on-accent);
+  --color-accent-ink: var(--fx-accent-ink);
+  --color-up: var(--fx-up);
+  --color-down: var(--fx-down);
+  --font-mono: var(--fx-font);
+  --font-sans: var(--fx-font);
+  --shadow-fx: var(--fx-shadow);
+}
+
+:root,
+[data-theme] {
+  --fx-chart-line: var(--fx-accent);
+}
+:root:not([data-theme='dark']):not([data-theme='auto']) {
+  --fx-chart-line: #8fb000;
+}
+@media (prefers-color-scheme: light) {
+  html[data-theme='auto'] {
+    --fx-chart-line: #8fb000;
+  }
+}
+
+/* Figma text presets (all JetBrains Mono). */
+@utility text-preset-1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+@utility text-preset-1-tablet {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+@utility text-preset-2 {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+@utility text-preset-2-bold {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+@utility text-preset-3 {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+@utility text-preset-3-medium {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+@utility text-preset-3-bold {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+@utility text-preset-4 {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+@utility text-preset-5 {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+@utility text-preset-5-medium {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+@utility text-preset-6 {
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--fx-page);
+  color: var(--fx-text);
+  font-family: var(--fx-font);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App-specific CSS sits in the components layer: above Rudiment, below Tailwind utilities. */
+@layer components {
+  .sr-only-label .rudi-select__label,
+  .sr-only-label .rudi-input__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Uppercase mono labels on Rudi buttons, tabs and stat cards, as in the design. */
+  .fx-caps,
+  .fx-caps .rudi-button__label,
+  .rudi-tab__label,
+  .rudi-stat-card__label {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* PasswordField: the eye toggle sits inside the input, vertically centred on it. */
+  .fx-password .rudi-input__field {
+    padding-inline-end: 2.75rem;
+  }
+  .fx-password__toggle {
+    position: absolute;
+    inset-inline-end: 0.5rem;
+    top: var(--fx-password-toggle-top, 1.75rem);
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2.75rem;
+    color: var(--fx-muted);
+    background: none;
+    border: 0;
+    border-radius: 0.375rem;
+    cursor: pointer;
+  }
+  .fx-password__toggle:hover {
+    color: var(--fx-text);
+  }
+  .fx-password__toggle:focus-visible {
+    outline: 2px solid var(--fx-accent);
+    outline-offset: 0;
+  }
+
+  /* ---------- Markets ticker ---------- */
+  .fx-ticker__track {
+    display: flex;
+    width: max-content;
+    animation: fx-marquee 60s linear infinite;
+  }
+  .fx-ticker:hover .fx-ticker__track,
+  .fx-ticker:focus-within .fx-ticker__track,
+  .fx-ticker[data-paused='true'] .fx-ticker__track {
+    animation-play-state: paused;
+  }
+  @keyframes fx-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-ticker__track {
+      animation: none;
+    }
+  }
+
+  /* ---------- Converter amount fields ---------- */
+  .fx-amount {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  .fx-amount::placeholder {
+    color: var(--fx-muted);
+  }
+  /* RudiInput restyled as the design's big borderless amount: the label stays visible above. */
+  .fx-amount-input {
+    gap: 0.75rem;
+  }
+  .fx-amount-input .rudi-input__label {
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--fx-text-2);
+  }
+  .fx-amount-input .rudi-input__field {
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: var(--fx-text);
+    font-variant-numeric: tabular-nums;
+    box-shadow: none;
+    outline: none;
+    text-overflow: ellipsis;
+  }
+  @media (min-width: 64rem) {
+    .fx-amount-input .rudi-input__field {
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+  }
+  .fx-amount-input .rudi-input__field:hover,
+  .fx-amount-input .rudi-input__field:focus,
+  .fx-amount-input .rudi-input__field:focus-visible {
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+  }
+  .fx-amount-input--accent .rudi-input__field {
+    color: var(--fx-accent-ink);
+  }
+  .fx-amount-input .rudi-input__field::placeholder {
+    color: var(--fx-muted);
+  }
+  .fx-field-box {
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+  .fx-field-box:hover {
+    border-color: var(--fx-line-strong);
+  }
+  .fx-field-box:focus-within {
+    border-color: var(--fx-accent);
+  }
+
+  /* The dashed rule between the fields and the action row */
+  .fx-dashed {
+    border-top: 1px dashed var(--fx-line-strong);
+  }
+
+  /* Favorite button "on" state: filled lime, like the design's FAVORITED. */
+  .fx-btn-on.rudi-button {
+    background: var(--fx-accent);
+    border-color: var(--fx-accent);
+    color: var(--fx-on-accent);
+  }
+  .fx-btn-on.rudi-button:hover {
+    background: var(--rudi-color-brand-primary-hover);
+  }
+  /* "Log conversion": outlined in the text color. */
+  .fx-btn-outline.rudi-button {
+    border-color: var(--fx-text);
+  }
+
+  /* Star toggles in the Compare and Favorites rows */
+  .fx-star.rudi-icon-button {
+    background: transparent;
+  }
+  .fx-star[aria-pressed='true'].rudi-icon-button {
+    border-color: var(--fx-accent);
+    color: var(--fx-accent-ink);
+  }
+
+  /* ---------- Range selector: RudiRadioGroup drawn as a segmented control ---------- */
+  .fx-segmented .rudi-radio-group__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .fx-segmented .rudi-radio-group__options {
+    display: flex;
+    flex-direction: row;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    background: var(--fx-card);
+  }
+  .fx-segmented .rudi-radio {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    height: 2.25rem;
+    padding: 0 0.5rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    color: var(--fx-muted);
+  }
+  /* The label wraps a visually hidden input, so the whole segment is the hit area. */
+  .fx-segmented .rudi-radio__control {
+    display: none;
+  }
+  .fx-segmented .rudi-radio__label {
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    color: inherit;
+  }
+  .fx-segmented .rudi-radio:hover {
+    color: var(--fx-text);
+  }
+  .fx-segmented .rudi-radio:has(.rudi-radio__input:checked) {
+    background: var(--fx-raised);
+    color: var(--fx-text);
+    font-weight: 500;
+  }
+  .fx-segmented .rudi-radio:has(.rudi-radio__input:focus-visible) {
+    outline: 2px solid var(--fx-accent);
+    outline-offset: 1px;
+  }
+
+  /* ---------- Stat cards ---------- */
+  .fx-stat .rudi-stat-card__value {
+    font-variant-numeric: tabular-nums;
+  }
+  .fx-stat[data-tone='up'] .rudi-stat-card__value {
+    color: var(--fx-up);
+  }
+  .fx-stat[data-tone='down'] .rudi-stat-card__value {
+    color: var(--fx-down);
+  }
+
+  /* ---------- Tabs ---------- */
+  .fx-tabs .rudi-tab-list {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .fx-tabs .rudi-tab {
+    white-space: nowrap;
+  }
+
+  /* ---------- Currency picker (react-aria-components Popover + Autocomplete) ---------- */
+  .fx-picker {
+    width: min(23.5rem, calc(100vw - 2rem));
+    max-height: min(26rem, var(--visible-height, 26rem));
+    display: flex;
+    flex-direction: column;
+    background: var(--fx-card);
+    border: 1px solid var(--fx-line-strong);
+    border-radius: 0.5rem;
+    box-shadow: var(--fx-shadow);
+    outline: none;
+    overflow: hidden;
+  }
+  .fx-picker[data-entering] {
+    animation: fx-pop 120ms ease-out;
+  }
+  @keyframes fx-pop {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  .fx-picker__search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem;
+    padding: 0 0.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--fx-line-strong);
+    border-radius: 0.375rem;
+    background: var(--fx-page);
+    color: var(--fx-muted);
+  }
+  .fx-picker__search:focus-within {
+    border-color: var(--fx-text);
+  }
+  .fx-picker__search input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: var(--fx-text);
+    font: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+  }
+  .fx-picker__search input::placeholder {
+    color: var(--fx-muted);
+  }
+  .fx-picker__search input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .fx-picker__list {
+    overflow-y: auto;
+    padding: 0 0.5rem 0.5rem;
+    outline: none;
+  }
+  .fx-picker__header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0.375rem 0.5rem;
+    font-size: 0.625rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--fx-muted);
+  }
+  .fx-picker__section + .fx-picker__section {
+    border-top: 1px solid var(--fx-line);
+    margin-top: 0.25rem;
+  }
+  .fx-picker__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    outline: none;
+    color: var(--fx-text);
+  }
+  .fx-picker__item[data-hovered],
+  .fx-picker__item[data-focused] {
+    background: var(--fx-field);
+  }
+  .fx-picker__item[data-focus-visible] {
+    border-color: var(--fx-line-strong);
+  }
+  .fx-picker__empty {
+    padding: 1.5rem 0.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--fx-muted);
+  }
+
+  /* The currency trigger button (flag, code, caret) */
+  .fx-currency-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 0.75rem 0 0.5rem;
+    border: 1px solid var(--fx-line-strong);
+    border-radius: 0.375rem;
+    background: var(--fx-raised);
+    color: var(--fx-text);
+    font: inherit;
+    font-size: 0.875rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    outline: none;
+    flex-shrink: 0;
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+  .fx-currency-btn[data-hovered],
+  .fx-currency-btn[data-pressed] {
+    border-color: var(--fx-muted);
+  }
+  .fx-currency-btn[data-focus-visible] {
+    outline: 2px solid var(--fx-accent);
+    outline-offset: 2px;
+  }
+
+  /* Chart tooltip */
+  .fx-tooltip {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--fx-line-strong);
+    border-radius: 0.375rem;
+    background: var(--fx-field);
+    color: var(--fx-text);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    box-shadow: var(--fx-shadow);
+  }
+}

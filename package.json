@@ -1,0 +1,38 @@
+{
+  "name": "rudiment-ui-exchange",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "@netlify/identity": "^2.0.1",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-aria-components": "1.23.0",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "rudiment-ui": "0.13.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.2.0",
+    "@iconify-json/circle-flags": "^1.2.15",
+    "@iconify-json/logos": "^1.2.21",
+    "@iconify-json/lucide": "^1.2.164",
+    "@iconify-json/ph": "^1.2.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

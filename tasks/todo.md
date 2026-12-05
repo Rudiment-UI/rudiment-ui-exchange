@@ -1,0 +1,28 @@
+# rudi-exchange: build plan
+
+Design: Figma `foreign-exchange-checker` (FX_CHECKER). Decisions: `INSTRUCTIONS.md`. Reuses the setup proven in `../rudi-notes`.
+
+## What the design contains
+- One screen: header (logo, "55 CURRENCIES · EOD · ECB DATA"), scrolling "LIVE MARKETS" ticker, "CHECK THE RATE" converter (send/receive amounts, currency pickers with search, swap, rate line, Favorite + Log Conversion), then 4 tabs:
+  - **History**: Open / Last / Change / % Change stats, 1D 1W 1M 3M 1Y 5Y range, area chart with hover tooltip
+  - **Compare**: 1,000 FROM USD to 8 currencies, star to favorite
+  - **Favorites**: pinned pairs with rate and daily change, star to unpin
+  - **Log**: logged conversions with relative time, delete, clear all
+- Desktop 1440, tablet 768, mobile 375 (tabs become a select; swap is vertical). Empty states for every tab.
+- Tokens: JetBrains Mono everywhere; neutral 900→50, lime 500/800, green 500, red 500.
+- **Gaps in the design:** no light-mode frames and no auth screens. Light theme is derived from the same scale; auth pages follow the app's style. Both documented in `docs/custom-ui.md`.
+
+## Plan
+- [ ] Scaffold Next.js 16 + Tailwind v4 + pnpm, pinned rudiment-ui, MCP config, CLAUDE.md
+- [ ] Theme: Figma tokens → `--rudi-*` (dark default per design, light derived, system), JetBrains Mono
+- [ ] Rates: Frankfurter v2 (`api.frankfurter.dev/v2`), 55-currency list, server-cached route handlers
+- [ ] Database: migration for `favorites` and `conversion_logs`, scoped by Identity user id
+- [ ] Auth: Netlify Identity login / signup / forgot / reset / Google, header account menu; favorites + log require sign-in
+- [ ] UI: header, ticker, converter, currency picker, tabs, history chart, compare, favorites, log, empty states, all breakpoints
+- [ ] Theme toggle (light / dark / system)
+- [ ] Rudiment-branded favicon, apple icon, OG/Twitter image, manifest
+- [ ] `docs/custom-ui.md`
+- [ ] Verify: tsc, lint, build, browser check light/dark + breakpoints
+- [ ] Private GitHub repo `rudiment-ui-exchange`, Netlify project `rudi-ui-exchange`, deploy; Identity enable
+
+## Review

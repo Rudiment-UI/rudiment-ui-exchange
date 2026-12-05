@@ -1,0 +1,263 @@
+/*
+ * FX_CHECKER Figma tokens mapped onto Rudiment's semantic `--rudi-*` tier.
+ * This file loads after `rudiment-ui/styles`, and `:root, [data-theme]` has the same
+ * specificity as Rudiment's theme blocks, so these values win.
+ *
+ * Color themes on <html>: data-theme="dark" (the Figma design), no attribute = light
+ * (derived from the same scale; the Figma file has no light frames), data-theme="auto" = OS.
+ */
+
+:root {
+  /* Figma primitives */
+  --fx-neutral-900: #0a0a0a;
+  --fx-neutral-700: #171719;
+  --fx-neutral-600: #202022;
+  --fx-neutral-500: #2e2e2e;
+  --fx-neutral-400: #3d3d3d;
+  --fx-neutral-300: #454547;
+  --fx-neutral-200: #9d9d9d;
+  --fx-neutral-100: #c6c6c6;
+  --fx-neutral-50: #ffffff;
+  --fx-lime-500: #cef739;
+  --fx-lime-800: #283300;
+  --fx-green-500: #42eb05;
+  --fx-red-500: #ff4141;
+
+  /* Light-theme additions: the Figma scale has no light greys or text-safe accents. */
+  --fx-light-page: #f2f2f0;
+  --fx-light-field: #f7f7f5;
+  --fx-light-line: #e3e3e0;
+  --fx-light-line-strong: #c9c9c5;
+  --fx-light-muted: #5e5e5c;
+  --fx-light-accent-ink: #4a5c00;
+  --fx-light-up: #1d7a00;
+  --fx-light-down: #c8202a;
+  --fx-light-badge: #eef9c4;
+}
+
+/* Light semantic roles */
+:root,
+[data-theme] {
+  color-scheme: light;
+  --fx-page: var(--fx-light-page);
+  --fx-card: var(--fx-neutral-50);
+  --fx-field: var(--fx-light-field);
+  --fx-raised: var(--fx-light-line);
+  --fx-line: var(--fx-light-line);
+  --fx-line-strong: var(--fx-light-line-strong);
+  --fx-text: var(--fx-neutral-900);
+  --fx-text-2: var(--fx-neutral-300);
+  --fx-muted: var(--fx-light-muted);
+  --fx-accent: var(--fx-lime-500);
+  --fx-on-accent: var(--fx-neutral-900);
+  --fx-accent-ink: var(--fx-light-accent-ink);
+  --fx-badge-bg: var(--fx-light-badge);
+  --fx-badge-text: var(--fx-light-accent-ink);
+  --fx-up: var(--fx-light-up);
+  --fx-down: var(--fx-light-down);
+  --fx-header: var(--fx-neutral-50);
+  --fx-ticker: var(--fx-neutral-50);
+  --fx-chart-fill: rgb(150 190 0 / 0.35);
+  --fx-shadow: 0 1px 2px rgb(10 10 10 / 0.04), 0 8px 24px rgb(10 10 10 / 0.06);
+  --fx-overlay: rgb(10 10 10 / 0.4);
+}
+
+/* Dark semantic roles (the Figma design). Repeated for `auto` on a dark OS. */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --fx-page: var(--fx-neutral-900);
+  --fx-card: var(--fx-neutral-700);
+  --fx-field: var(--fx-neutral-600);
+  --fx-raised: var(--fx-neutral-500);
+  --fx-line: var(--fx-neutral-500);
+  --fx-line-strong: var(--fx-neutral-400);
+  --fx-text: var(--fx-neutral-50);
+  --fx-text-2: var(--fx-neutral-100);
+  --fx-muted: var(--fx-neutral-200);
+  --fx-accent: var(--fx-lime-500);
+  --fx-on-accent: var(--fx-neutral-900);
+  --fx-accent-ink: var(--fx-lime-500);
+  --fx-badge-bg: var(--fx-lime-800);
+  --fx-badge-text: var(--fx-lime-500);
+  --fx-up: var(--fx-green-500);
+  --fx-down: var(--fx-red-500);
+  --fx-header: var(--fx-neutral-900);
+  --fx-ticker: var(--fx-neutral-700);
+  --fx-chart-fill: rgb(206 247 57 / 0.55);
+  --fx-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  --fx-overlay: rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] {
+    color-scheme: dark;
+    --fx-page: var(--fx-neutral-900);
+    --fx-card: var(--fx-neutral-700);
+    --fx-field: var(--fx-neutral-600);
+    --fx-raised: var(--fx-neutral-500);
+    --fx-line: var(--fx-neutral-500);
+    --fx-line-strong: var(--fx-neutral-400);
+    --fx-text: var(--fx-neutral-50);
+    --fx-text-2: var(--fx-neutral-100);
+    --fx-muted: var(--fx-neutral-200);
+    --fx-accent: var(--fx-lime-500);
+    --fx-on-accent: var(--fx-neutral-900);
+    --fx-accent-ink: var(--fx-lime-500);
+    --fx-badge-bg: var(--fx-lime-800);
+    --fx-badge-text: var(--fx-lime-500);
+    --fx-up: var(--fx-green-500);
+    --fx-down: var(--fx-red-500);
+    --fx-header: var(--fx-neutral-900);
+    --fx-ticker: var(--fx-neutral-700);
+    --fx-chart-fill: rgb(206 247 57 / 0.55);
+    --fx-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+    --fx-overlay: rgb(0 0 0 / 0.6);
+  }
+}
+
+/* Rudiment semantic + component tokens, derived from the roles above in every theme. */
+:root,
+[data-theme] {
+  --fx-font: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --rudi-font-family-sans: var(--fx-font);
+  --rudi-font-family-display: var(--fx-font);
+  --rudi-font-family-mono: var(--fx-font);
+
+  --rudi-color-brand-primary: var(--fx-accent);
+  --rudi-color-brand-primary-hover: color-mix(in oklab, var(--fx-accent) 88%, white);
+  --rudi-color-brand-primary-active: color-mix(in oklab, var(--fx-accent) 85%, black);
+  --rudi-color-text-on-brand: var(--fx-on-accent);
+  --rudi-color-text-default: var(--fx-text);
+  --rudi-color-text-subtle: var(--fx-muted);
+  --rudi-color-text-disabled: var(--fx-line-strong);
+  --rudi-color-background-surface-base: var(--fx-page);
+  --rudi-color-background-surface: var(--fx-card);
+  --rudi-color-background-surface-raised: var(--fx-field);
+  --rudi-color-background-surface-sunken: var(--fx-page);
+  --rudi-color-background-control: var(--fx-field);
+  --rudi-color-background-disabled: var(--fx-field);
+  --rudi-color-background-surface-overlay: var(--fx-overlay);
+  --rudi-color-border-default: var(--fx-line);
+  --rudi-color-border-control: var(--fx-line-strong);
+  --rudi-color-border-focus: var(--fx-accent);
+  --rudi-color-border-error: var(--fx-down);
+  --rudi-color-feedback-error: var(--fx-down);
+  --rudi-color-feedback-error-text: var(--fx-down);
+  --rudi-color-feedback-success: var(--fx-up);
+  --rudi-color-link: var(--fx-text);
+
+  --rudi-radius-sm: 0.25rem;
+  --rudi-radius-md: 0.5rem;
+  --rudi-radius-lg: 0.75rem;
+
+  /* Buttons: small caps-mono labels, lime primary, outlined secondary */
+  --rudi-component-button-radius: 0.375rem;
+  --rudi-component-button-font-weight: 500;
+  --rudi-component-button-font-size-sm: 0.75rem;
+  --rudi-component-button-font-size-md: 0.75rem;
+  --rudi-component-button-primary-bg: var(--fx-accent);
+  --rudi-component-button-primary-hover-bg: var(--rudi-color-brand-primary-hover);
+  --rudi-component-button-primary-text: var(--fx-on-accent);
+  --rudi-component-button-secondary-bg: transparent;
+  --rudi-component-button-secondary-text: var(--fx-text);
+  --rudi-component-button-secondary-border: var(--fx-line-strong);
+  --rudi-component-button-secondary-hover-bg: var(--fx-field);
+  --rudi-component-button-secondary-hover-border: var(--fx-muted);
+  --rudi-component-button-ghost-text: var(--fx-text);
+  --rudi-component-button-ghost-hover-bg: var(--fx-field);
+  --rudi-component-button-focus-outline-color: var(--fx-accent);
+
+  --rudi-component-icon-button-radius: 0.375rem;
+  --rudi-component-icon-button-secondary-bg: var(--fx-field);
+  --rudi-component-icon-button-secondary-text: var(--fx-text);
+  --rudi-component-icon-button-secondary-border: var(--fx-line);
+  --rudi-component-icon-button-secondary-hover-bg: var(--fx-raised);
+  --rudi-component-icon-button-secondary-hover-border: var(--fx-line-strong);
+  --rudi-component-icon-button-ghost-text: var(--fx-text);
+  --rudi-component-icon-button-ghost-hover-bg: var(--fx-field);
+  --rudi-component-icon-button-focus-outline-color: var(--fx-accent);
+
+  /* Inputs (auth forms, picker search) */
+  --rudi-component-input-height: 2.75rem;
+  --rudi-component-input-radius: 0.375rem;
+  --rudi-component-input-bg: var(--fx-field);
+  --rudi-component-input-hover-bg: var(--fx-field);
+  --rudi-component-input-text: var(--fx-text);
+  --rudi-component-input-border: var(--fx-line-strong);
+  --rudi-component-input-hover-border: var(--fx-muted);
+  --rudi-component-input-placeholder-color: var(--fx-muted);
+  --rudi-component-input-label-color: var(--fx-text);
+  --rudi-component-input-label-font-weight: 500;
+  --rudi-component-input-focus-outline-color: var(--fx-accent);
+  --rudi-component-input-description-color: var(--fx-muted);
+  --rudi-component-input-description-font-size: 0.75rem;
+  --rudi-component-input-error-font-size: 0.75rem;
+
+  /* Tabs: the History / Compare / Favorites / Log row */
+  --rudi-component-tabs-list-border-color: var(--fx-line);
+  --rudi-component-tabs-indicator-color: var(--fx-text);
+  --rudi-component-tabs-indicator-width: 2px;
+  --rudi-component-tabs-tab-text: var(--fx-text-2);
+  --rudi-component-tabs-tab-selected-text: var(--fx-text);
+  --rudi-component-tabs-tab-hover-text: var(--fx-text);
+  --rudi-component-tabs-tab-hover-bg: transparent;
+  --rudi-component-tabs-tab-font-size: 1rem;
+  --rudi-component-tabs-tab-font-weight: 500;
+  --rudi-component-tabs-tab-padding-x: 1rem;
+  --rudi-component-tabs-tab-padding-y: 0.875rem;
+  --rudi-component-tabs-list-gap: 0.5rem;
+  --rudi-component-tabs-focus-outline-color: var(--fx-accent);
+
+  /* Count badges in the tabs */
+  --rudi-component-badge-default-bg: var(--fx-badge-bg);
+  --rudi-component-badge-default-text: var(--fx-badge-text);
+  --rudi-component-badge-radius: 999px;
+  --rudi-component-badge-font-weight: 500;
+
+  /* Stat cards: Open / Last / Change / % Change */
+  --rudi-component-card-bg: var(--fx-card);
+  --rudi-component-card-border: var(--fx-line);
+  --rudi-component-card-radius: 0.75rem;
+  --rudi-component-stat-card-label-color: var(--fx-text-2);
+  --rudi-component-stat-card-label-font-size: 0.875rem;
+  --rudi-component-stat-card-label-font-weight: 400;
+  --rudi-component-stat-card-value-color: var(--fx-text);
+  --rudi-component-stat-card-value-font-family: var(--fx-font);
+  --rudi-component-stat-card-value-font-size: 1.25rem;
+  --rudi-component-stat-card-value-font-weight: 400;
+  --rudi-component-stat-card-delta-up-color: var(--fx-up);
+  --rudi-component-stat-card-delta-down-color: var(--fx-down);
+  --rudi-component-stat-card-delta-neutral-color: var(--fx-muted);
+
+  /* Select (mobile tab switcher) and menus */
+  --rudi-component-select-trigger-bg: var(--fx-page);
+  --rudi-component-select-trigger-border: var(--fx-line-strong);
+  --rudi-component-select-trigger-hover-bg: var(--fx-field);
+  --rudi-component-select-trigger-hover-border: var(--fx-muted);
+  --rudi-component-select-trigger-text: var(--fx-text);
+  --rudi-component-select-trigger-radius: 0.375rem;
+  --rudi-component-select-trigger-height: 2.5rem;
+  --rudi-component-select-trigger-focus-outline-color: var(--fx-accent);
+  --rudi-component-select-popover-bg: var(--fx-card);
+  --rudi-component-select-popover-border: var(--fx-line-strong);
+  --rudi-component-select-option-hover-bg: var(--fx-field);
+  --rudi-component-select-option-selected-bg: var(--fx-field);
+  --rudi-component-select-option-selected-text: var(--fx-text);
+  --rudi-component-menu-popover-bg: var(--fx-card);
+  --rudi-component-menu-popover-border: var(--fx-line-strong);
+  --rudi-component-menu-item-hover-bg: var(--fx-field);
+  --rudi-component-menu-item-text: var(--fx-text);
+  --rudi-component-menu-item-icon-color: var(--fx-muted);
+  --rudi-component-menu-item-font-size: 0.8125rem;
+  --rudi-component-menu-section-header-color: var(--fx-muted);
+
+  /* Charts, empty states, toasts */
+  --rudi-component-chart-axis-color: var(--fx-muted);
+  --rudi-component-chart-grid-color: var(--fx-line);
+  --rudi-component-chart-tooltip-bg: var(--fx-field);
+  --rudi-component-chart-tooltip-border: var(--fx-line-strong);
+  --rudi-component-chart-tooltip-text: var(--fx-text);
+  --rudi-color-dataviz-series-1: var(--fx-accent);
+  --rudi-component-empty-state-icon-color: var(--fx-muted);
+  --rudi-component-toast-radius: 0.5rem;
+}
