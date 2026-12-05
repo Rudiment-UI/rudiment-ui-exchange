@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState, useTransition } from 'react'
+import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   RudiBadge,
@@ -51,7 +51,14 @@ export function Exchange({
   const [clearing, startClear] = useTransition()
 
   // Restore the last pair and amount (kept in this browser), then save on every change.
+  // The save waits for the restore, so it never overwrites the stored values with the defaults.
+  const restored = useRef(false)
+  const [ready, setReady] = useState(false)
   useEffect(() => {
+    if (restored.current) return
+    restored.current = true
+     
+    setReady(true)
     try {
       const saved = JSON.parse(localStorage.getItem(STORE_KEY) ?? 'null')
       if (saved && isCurrency(saved.from) && isCurrency(saved.to) && typeof saved.text === 'string') {
@@ -65,10 +72,11 @@ export function Exchange({
     } catch {}
   }, [])
   useEffect(() => {
+    if (!ready) return
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({ from, to, text, edited }))
     } catch {}
-  }, [from, to, text, edited])
+  }, [ready, from, to, text, edited])
 
   // Keeps the log's relative times ("20M") current.
   useEffect(() => {

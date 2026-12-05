@@ -18,6 +18,7 @@ import {
 import { RudiIcon } from 'rudiment-ui'
 import { CURRENCIES, POPULAR, getCurrency, type Currency } from '@/lib/currencies'
 import { ICONS } from '@/lib/icons'
+import icons from '@/app/rudiment-icons.json'
 
 const POPULAR_SET = new Set<string>(POPULAR)
 const popular = POPULAR.map((code) => getCurrency(code)!)
@@ -25,9 +26,23 @@ const others = CURRENCIES.filter((c) => !POPULAR_SET.has(c.code))
 
 const matches = (c: Currency, q: string) => !q || c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)
 
+type IconSet = { prefix: string; width?: number; height?: number; icons: Record<string, { body: string }> }
+const flagSet: IconSet | undefined = (icons as Record<string, IconSet>)['circle-flags']
+
+/**
+ * A round flag as an `<img>` with an SVG data URI, built from the bundled icon data.
+ * RudiIcon (Iconify) gives these masked SVGs random ids on every render, which breaks
+ * hydration; inside an image the ids are scoped and stable. Decorative: the code is beside it.
+ */
 export function Flag({ code, size = 20 }: { code: string; size?: number }) {
-  const currency = getCurrency(code)
-  return currency ? <RudiIcon icon={currency.flag} size={size} className="shrink-0" /> : null
+  const name = getCurrency(code)?.flag.split(':')[1]
+  const icon = name ? flagSet?.icons[name] : undefined
+  if (!icon || !flagSet) return null
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${flagSet.width ?? 512} ${flagSet.height ?? 512}">${icon.body}</svg>`
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`data:image/svg+xml;utf8,${encodeURIComponent(svg)}`} width={size} height={size} alt="" className="shrink-0" />
+  )
 }
 
 /**
@@ -84,8 +99,10 @@ export function CurrencyPicker({
               selectionMode="single"
               selectedKeys={[value]}
               items={sections}
-              onAction={(key) => {
-                onChange(String(key))
+              disallowEmptySelection
+              onSelectionChange={(keys) => {
+                const next = keys === 'all' ? null : [...keys][0]
+                if (next !== undefined && next !== null) onChange(String(next))
                 setOpen(false)
                 setQuery('')
               }}

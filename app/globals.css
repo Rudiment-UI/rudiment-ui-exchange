@@ -337,6 +337,7 @@ body {
 
   /* ---------- Stat cards ---------- */
   .fx-stat .rudi-stat-card__value {
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
   .fx-stat[data-tone='up'] .rudi-stat-card__value {
