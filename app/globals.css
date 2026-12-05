@@ -284,6 +284,10 @@ body {
     border-color: var(--fx-accent);
     color: var(--fx-accent-ink);
   }
+  /* Rudiment colors the icon itself, so the pinned star's color is set on the svg. */
+  .fx-star[aria-pressed='true'] svg {
+    color: var(--fx-accent-ink);
+  }
 
   /* ---------- Range selector: RudiRadioGroup drawn as a segmented control ---------- */
   .fx-segmented .rudi-radio-group__label {
