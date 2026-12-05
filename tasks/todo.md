@@ -13,16 +13,30 @@ Design: Figma `foreign-exchange-checker` (FX_CHECKER). Decisions: `INSTRUCTIONS.
 - **Gaps in the design:** no light-mode frames and no auth screens. Light theme is derived from the same scale; auth pages follow the app's style. Both documented in `docs/custom-ui.md`.
 
 ## Plan
-- [ ] Scaffold Next.js 16 + Tailwind v4 + pnpm, pinned rudiment-ui, MCP config, CLAUDE.md
-- [ ] Theme: Figma tokens → `--rudi-*` (dark default per design, light derived, system), JetBrains Mono
-- [ ] Rates: Frankfurter v2 (`api.frankfurter.dev/v2`), 55-currency list, server-cached route handlers
-- [ ] Database: migration for `favorites` and `conversion_logs`, scoped by Identity user id
-- [ ] Auth: Netlify Identity login / signup / forgot / reset / Google, header account menu; favorites + log require sign-in
-- [ ] UI: header, ticker, converter, currency picker, tabs, history chart, compare, favorites, log, empty states, all breakpoints
-- [ ] Theme toggle (light / dark / system)
-- [ ] Rudiment-branded favicon, apple icon, OG/Twitter image, manifest
-- [ ] `docs/custom-ui.md`
-- [ ] Verify: tsc, lint, build, browser check light/dark + breakpoints
-- [ ] Private GitHub repo `rudiment-ui-exchange`, Netlify project `rudi-ui-exchange`, deploy; Identity enable
+- [x] Scaffold Next.js 16 + Tailwind v4 + pnpm, pinned rudiment-ui, MCP config, CLAUDE.md
+- [x] Theme: Figma tokens → `--rudi-*` (dark default per design, light derived, system), JetBrains Mono
+- [x] Rates: Frankfurter v2 (`api.frankfurter.dev/v2`), 55-currency list, server-cached route handlers
+- [x] Database: migration for `favorites` and `conversion_logs`, scoped by Identity user id
+- [x] Auth: Netlify Identity login / signup / forgot / reset / Google, header account menu; favorites + log require sign-in
+- [x] UI: header, ticker, converter, currency picker, tabs, history chart, compare, favorites, log, empty states, all breakpoints
+- [x] Theme toggle (light / dark / system)
+- [x] Rudiment-branded favicon, apple icon, OG/Twitter image, manifest
+- [x] `docs/custom-ui.md`
+- [x] Verify: tsc, lint, build, browser check light/dark + breakpoints
+- [x] Private GitHub repo `rudiment-ui-exchange`, Netlify project `rudi-ui-exchange`, deploy
+- [ ] User: enable Identity (+ Google) in the dashboard; link the repo for continuous deploys
+- [ ] Test signed-in flows on production (favorite, log, delete, clear, logout)
 
-## Review
+## Review (2026-12-05)
+
+**Checks run:** `tsc --noEmit`, `pnpm lint`, `pnpm build`, and a production deploy to https://rudi-ui-exchange.netlify.app. Migration `0001` applied on deploy. `/`, `/login`, `/api/history`, `/opengraph-image`, `/apple-icon`, `/icon.svg` and the manifest all return 200.
+
+**Checked in Chrome (local and production):** desktop dark, converter, picker search with mouse and keyboard, History chart with tooltip, range and up/down tones, Compare list, mobile light layout (stacked fields, tab select), restore of the last pair from localStorage. No app console errors.
+
+**Found and fixed during testing:**
+- flag SVGs hydrated with random mask ids → flags render as data-URI images
+- the picker ignored clicks (`onAction` doesn't fire with `selectionMode`) → `onSelectionChange`
+- the saved pair was overwritten with the defaults on load → save waits for a `ready` state
+- the % change arrow wrapped onto its own line → `nowrap`
+
+**Not exercised yet (Identity isn't enabled):** sign-up/login, favorites, log, delete, clear all, Google, password reset, logout.

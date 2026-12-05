@@ -52,3 +52,9 @@ These are recorded so future projects can reuse the decisions.
 - Rudiment UI needs no Next.js config. Import `rudiment-ui/styles` once in `app/layout.tsx`. It's pre-1.0, so pin the version.
 - The Rudiment MCP server ships in the package: `claude mcp add --scope project rudiment-ui -- npx --no rudiment-ui-mcp`.
 - Netlify Database is managed Postgres: the `@netlify/database` package, the `NETLIFY_DB_URL` env var, and migrations in `netlify/database/migrations`, which run on each deploy. It requires a credit-based plan.
+
+### Build notes for rudi-exchange (2026-12-05)
+
+- The Figma file has **dark frames only** and **no auth screens**. Light theme and auth pages are derived; see `docs/custom-ui.md`.
+- Frankfurter **v2** (`api.frankfurter.dev/v2/rates`) covers all 55 currencies in the design (v1 is ECB-only and lacks BDT, ARS, AED…). One USD-based call feeds every cross rate.
+- Netlify project `rudi-ui-exchange` was created on team slug `somecallmejosh` (Pro plan) with `netlify sites:create`; the Netlify Database was provisioned on the first deploy.
