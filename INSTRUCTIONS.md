@@ -5,7 +5,7 @@ Create a new next.js app using the rudiment ui framework. The instructions for s
 MCP details: https://rudiment-ui.netlify.app/?path=/docs/getting-started-ai-mcp-server--docs
 LLMs.txt: https://rudiment-ui.netlify.app/?path=/docs/getting-started-ai-llms-txt--docs
 
-The full Figma project link is https://www.figma.com/design/rFdTktcVoa1OdfpWsSH4X5/foreign-exchange-checker?node-id=54-2&p=f&m=dev
+The design comes from the Figma file `foreign-exchange-checker` (link removed).
 
 The Figma link contains the design system, the prototype, the components, and the project design files. It covers dark mode and light mode.
 
