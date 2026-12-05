@@ -24,8 +24,9 @@ Design: Figma `foreign-exchange-checker` (FX_CHECKER). Decisions: `INSTRUCTIONS.
 - [x] `docs/custom-ui.md`
 - [x] Verify: tsc, lint, build, browser check light/dark + breakpoints
 - [x] Private GitHub repo `rudiment-ui-exchange`, Netlify project `rudi-ui-exchange`, deploy
-- [ ] User: enable Identity (+ Google) in the dashboard; link the repo for continuous deploys
-- [ ] Test signed-in flows on production (favorite, log, delete, clear, logout)
+- [x] User: enable Identity (+ Google) in the dashboard; link the repo for continuous deploys
+- [x] Test signed-in flows on production (favorite, unpin, log, delete, persistence)
+- [ ] Not yet exercised: Clear all, logout, Google sign-in, password reset
 
 ## Review (2026-12-05)
 
@@ -39,4 +40,8 @@ Design: Figma `foreign-exchange-checker` (FX_CHECKER). Decisions: `INSTRUCTIONS.
 - the saved pair was overwritten with the defaults on load → save waits for a `ready` state
 - the % change arrow wrapped onto its own line → `nowrap`
 
-**Not exercised yet (Identity isn't enabled):** sign-up/login, favorites, log, delete, clear all, Google, password reset, logout.
+**Signed-in checks on production (after Identity was enabled):** sign-up with email confirmation, favorite (FAVORITED state, count), unpin from the Favorites list, log conversion (toast, count), delete a log entry, and all of it persisting across reloads. Pushes to `main` now deploy automatically.
+
+**Found and fixed:** the pinned star icon rendered white (Rudiment colors the svg directly) → the color is set on the svg.
+
+**Not exercised yet:** Clear all (skipped: it would have deleted the user's own entry), logout, Google sign-in, password reset.
